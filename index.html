@@ -277,6 +277,22 @@ footer .about{margin-top:14px;max-width:44ch}
 .legal .wrap{padding-block:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px}
 /* Fraunces places the macron of ō over the preceding letter, so draw it in CSS */
 .kh{position:relative;display:inline-block}.kh::after{content:"";position:absolute;left:14%;right:14%;top:.36em;height:.06em;background:currentColor;border-radius:1px}
+
+/* Newsletters */
+.nl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media (max-width:900px){.nl-grid{grid-template-columns:1fr}}
+.nl{position:relative;display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px 26px 24px;box-shadow:var(--shadow);overflow:hidden}
+.nl::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--app)}
+.nl .day{display:inline-flex;align-self:flex-start;gap:6px;align-items:center;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--app);background:color-mix(in srgb,var(--app) 12%,transparent);border-radius:999px;padding:6px 12px}
+[data-theme="dark"] .nl .day{color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nl .day{color:var(--ink)}}
+.nl h3{font:600 clamp(24px,2.4vw,30px)/1.15 var(--display);margin:6px 0 0}
+.nl .from{font-size:14px;color:var(--muted);margin:0}
+.nl p.say{margin:4px 0 8px;color:var(--ink)}
+.nl .row{margin-top:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.nl .btn-app{background:var(--app);color:#fff}
+.nl .past{font-size:14.5px;font-weight:600;color:var(--ink)}
+.nl-note{margin-top:26px;color:var(--muted);font-size:14.5px;text-align:center}
 </style>
 </head>
 <body>
@@ -289,6 +305,7 @@ footer .about{margin-top:14px;max-width:44ch}
     </a>
     <nav class="links" aria-label="Main">
       <a href="#live">Live apps</a>
+      <a href="#newsletters">Newsletters</a>
       <a href="#workshop">Workshop</a>
       <a href="#about">About</a>
       <a href="#build">Build with us</a>
@@ -450,6 +467,51 @@ footer .about{margin-top:14px;max-width:44ch}
         </div>
       </article>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="newsletters" aria-labelledby="nl-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Free weekly newsletters</p>
+        <h2 id="nl-h">Three minutes a week. No hype.</h2>
+      </div>
+      <p>Each of our money apps sends one short, plain-English email a week. Pick one, two, or all three. Unsubscribe with one click any time.</p>
+    </div>
+    <div class="nl-grid">
+      <article class="nl" style="--app:#0F5C4A">
+        <span class="day">Free every Monday</span>
+        <h3>The Money Moves</h3>
+        <p class="from">from Kālā Moves</p>
+        <p class="say">Last week&rsquo;s biggest billionaire buys and sales straight from SEC filings, the crypto whales, the money headlines, and one lesson on how fortunes are built.</p>
+        <div class="row">
+          <a class="btn btn-app" href="https://www.kalamoves.com/#/newsletter" target="_blank" rel="noopener">Sign up free <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="past" href="https://www.kalamoves.com/issues" target="_blank" rel="noopener">Read past issues</a>
+        </div>
+      </article>
+      <article class="nl" style="--app:#0D5C6B">
+        <span class="day">Free every Friday</span>
+        <h3>The Weekly Block</h3>
+        <p class="from">from Crypto Kōkua</p>
+        <p class="say">Crypto prices and market mood, whale wallet moves, hacks and scams to watch for, the week&rsquo;s headlines, and one beginner lesson.</p>
+        <div class="row">
+          <a class="btn btn-app" href="https://www.cryptokokua.com/weekly.html" target="_blank" rel="noopener">Sign up free <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="past" href="https://www.cryptokokua.com/issues" target="_blank" rel="noopener">Read past issues</a>
+        </div>
+      </article>
+      <article class="nl" style="--app:#5B3F2A">
+        <span class="day">Free every Friday</span>
+        <h3>The Weekly Close</h3>
+        <p class="from">from Shaka Markets</p>
+        <p class="say">The week in stocks, rates, gold, oil and bitcoin, the headlines worth knowing, and one investing lesson, in about three minutes.</p>
+        <div class="row">
+          <a class="btn btn-app" href="https://www.shakamarkets.com/#/weekly" target="_blank" rel="noopener">Sign up free <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="past" href="https://www.shakamarkets.com/issues" target="_blank" rel="noopener">Read past issues</a>
+        </div>
+      </article>
+    </div>
+    <p class="nl-note">For education only, not financial advice.</p>
   </div>
 </section>
 
